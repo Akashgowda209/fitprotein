@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscription Order | FitProtein Chicken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">🥩 FitProtein Chicken</div>
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/subscription">Subscription</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<div class="hero">
+    <h1>Place Your Subscription Order</h1>
+    <p>Choose your plan & get fresh chicken delivered daily</p>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Subscription Plan</h2>
+    </div>
+
+    <form method="POST">
+
+        <input type="hidden" name="price" id="priceInput">
+
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Mobile Number</label>
+        <input type="text" name="phone" required>
+
+        <select name="plan" id="planSelect" onchange="setPrice()" required>
+    <option value="">-- Select Plan --</option>
+    {% for s in subs %}
+    <option value="{{ s[1] }}" data-price="{{ s[4] }}">
+        {{ s[1] }} – ₹{{ s[4] }}
+    </option>
+    {% endfor %}
+</select>
+
+<input type="hidden" name="price" id="priceInput">
+
+        <label>Delivery Address</label>
+        <textarea name="address" required></textarea>
+
+        <button type="submit" class="subscription-btn">
+            Proceed with Plan
+        </button>
+    </form>
+</div>
+
+<footer class="site-footer">
+    <p>© 2025 FitProtein Chicken</p>
+</footer>
+
+<script>
+function setPrice() {
+    const select = document.getElementById("planSelect");
+    const price = select.options[select.selectedIndex].dataset.price || "";
+    document.getElementById("priceInput").value = price;
+}
+</script>
+
+</body>
+</html>

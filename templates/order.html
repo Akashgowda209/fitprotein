@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Product | FitProtein Chicken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">🥩 FitProtein Chicken</div>
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/subscription">Subscription</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<div class="hero">
+    <h1>Daily Fresh Chicken</h1>
+    <p>Perfect protein for gym & fitness lifestyle</p>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Product Order</h2>
+    </div>
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Mobile Number</label>
+        <input type="text" name="phone" required>
+
+        <label>Product</label>
+        <input type="text" name="product"
+               value="{{ request.args.get('product') }}"
+               readonly>
+
+        <input type="hidden" name="price"
+               value="{{ request.args.get('price') }}">
+
+        <label>Delivery Address</label>
+        <textarea name="address" required></textarea>
+
+        <button type="submit" class="subscription-btn">
+            Place Your Order
+        </button>
+    </form>
+</div>
+
+<footer class="site-footer">
+    <p>© 2025 FitProtein Chicken</p>
+</footer>
+
+</body>
+</html>

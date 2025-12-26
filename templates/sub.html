@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscription | FitProtein Chicken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">🥩 FitProtein Chicken</div>
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/subscription">Subscription</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Select Your Plan</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Weekly – 250g/day</h3>
+            <p>7 days delivery</p>
+            <p><strong>₹750</strong></p>
+            <a class="btn" href="/order?plan=weekly_250">Select Plan</a>
+        </div>
+
+        <div class="card">
+            <h3>Weekly – 500g/day</h3>
+            <p>7 days delivery</p>
+            <p><strong>₹1450</strong></p>
+            <a class="btn" href="/order?plan=weekly_500">Select Plan</a>
+        </div>
+
+        <div class="card">
+            <h3>Monthly – 250g/day</h3>
+            <p>30 days delivery</p>
+            <p><strong>₹3000</strong></p>
+            <a class="btn" href="/order?plan=monthly_250">Select Plan</a>
+        </div>
+
+        <div class="card">
+            <h3>Monthly – 500g/day</h3>
+            <p>30 days delivery</p>
+            <p><strong>₹5800</strong></p>
+            <a class="btn" href="/order?plan=monthly_500">Select Plan</a>
+        </div>
+
+    </div>
+</div>
+<footer class="site-footer">
+    <p>© 2025 FitProtein Chicken. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
+<label>Selected Plan</label>
+<select name="plan" id="planSelect" required>
+    <option value="">-- Select Your Plan --</option>
+
+    <optgroup label="Weekly Plans">
+        <option value="weekly_250">250g/day – 7 days – ₹750</option>
+        <option value="weekly_500">500g/day – 7 days – ₹1450</option>
+    </optgroup>
+
+    <optgroup label="Monthly Plans">
+        <option value="monthly_250">250g/day – 30 days – ₹3000</option>
+        <option value="monthly_500">500g/day – 30 days – ₹5800</option>
+    </optgroup>
+</select>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Place Order | FitProtein Chicken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">🥩 FitProtein Chicken</div>
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/subscription">Subscription</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ORDER HERO -->
+<div class="hero" style="padding:60px 20px;">
+    <h1>Place Your Order</h1>
+    <p>Choose your plan & get fresh chicken delivered daily</p>
+</div>
+
+<!-- ORDER FORM -->
+<div class="container">
+    <div class="section-title">
+        <h2>Order Details</h2>
+    </div>
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Mobile Number</label>
+        <input type="text" name="phone" placeholder="Enter your phone number" required>
+
+        <label>Selected Product</label>
+<input type="text" name="product" id="productInput" readonly>
+
+      <label>Select Plan</label>
+<select name="plan" id="planSelect" required>
+    <option value="">-- Select Your Plan --</option>
+
+    {% for s in subs %}
+    <option value="{{ s[0] }}">
+        {{ s[1] }} – {{ s[3] }} – ₹{{ s[4] }}
+    </option>
+    {% endfor %}
+</select>
+
+        <label>Delivery Address</label>
+        <textarea name="address" placeholder="Enter delivery address" required></textarea>
+
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <p>© 2025 FitProtein Chicken. All Rights Reserved.</p>
+</footer>
+
+<!-- AUTO SELECT PLAN SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const params = new URLSearchParams(window.location.search);
+
+    // Auto-fill product
+    const product = params.get("product");
+    if (product) {
+        document.getElementById("productInput").value = product;
+    }
+
+    // ✅ Auto-select plan
+    const plan = params.get("plan");
+    if (plan) {
+        document.getElementById("planSelect").value = plan;
+    }
+});
+</script>
+</body>
+</html>
+ 
+
+
+
+(name, phone, plan, price, address, "Pending")
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FitProtein Chicken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-container">
+        <div class="logo">🥩 FitProtein Chicken</div>
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/subscription">Subscription</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+    <div class="hero">
+    <h1>Daily Fresh Chicken</h1>
+    <p>Perfect protein for gym & fitness lifestyle</p>
+    <a href="/subscription" class="btn">Choose Your Plan</a>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Why FitProtein?</h2>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Fresh & Hygienic</h3>
+            <p>Daily fresh boneless chicken with high quality.</p>
+        </div>
+        <div class="card">
+            <h3>Gym Focused</h3>
+            <p>Designed for muscle gain & fat loss diets.</p>
+        </div>
+        <div class="card">
+            <h3>Daily Delivery</h3>
+            <p>Morning delivery straight to your doorstep.</p>
+        </div>
+    </div>
+</div>
+<footer class="site-footer">
+    <p>© 2025 FitProtein Chicken. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
