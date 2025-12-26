@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2 class="page-title">📦 Admin Dashboard</h2>
+
+<div class="admin-links">
+    <a href="/admin/products">🛒 Products</a>
+    <a href="/admin/subscriptions">📅 Subscriptions</a>
+    <a href="/admin/export-orders">📤 All Orders</a>
+    <a href="/admin/export-today-orders">📅 Today's</a>
+    <a href="/admin/export-pending-orders">⏳ Pending</a>
+    <a href="/admin/logout">🚪 Logout</a>
+</div>
+
+<!-- ================= PRODUCT ORDERS ================= -->
+<h3 class="section-title">🛒 Product Orders</h3>
+
+<table class="admin-table">
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Order Time</th>
+        <th>Action</th>
+    </tr>
+
+    {% for o in product_orders %}
+    <tr>
+        <td>{{ o[1] }}</td>
+        <td>{{ o[2] }}</td>
+        <td>{{ o[3] }}</td>
+        <td>₹{{ o[6] }}</td>
+        <td>{{ o[5] }}</td>
+        <td>
+            {% if o[7] == 'Pending' %}
+                <span class="pending">Pending</span>
+            {% else %}
+                <span class="delivered">Delivered</span>
+            {% endif %}
+        </td>
+        <td>{{ o[8] }}</td>
+        <td>
+            {% if o[7] == 'Pending' %}
+                <a href="/admin/update-status/{{ o[0] }}/Delivered">✔ Delivered</a>
+            {% endif %}
+            <a href="/admin/delete-order/{{ o[0] }}">❌ Cancel</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table><br>
+
+<!-- ================= SUBSCRIPTION ORDERS ================= -->
+<h3 class="section-title">📅 Subscription Orders</h3>
+
+<table class="admin-table">
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Plan</th>
+        <th>Price</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Order Time</th>
+        <th>Action</th>
+    </tr>
+
+    {% for o in subscription_orders %}
+    <tr>
+        <td>{{ o[1] }}</td>
+        <td>{{ o[2] }}</td>
+        <td>{{ o[4] }}</td>
+        <td>₹{{ o[6] }}</td>
+        <td>{{ o[5] }}</td>
+        <td>
+            {% if o[7] == 'Pending' %}
+                <span class="pending">Pending</span>
+            {% else %}
+                <span class="delivered">Delivered</span>
+            {% endif %}
+        </td>
+        <td>{{ o[8] }}</td>
+        <td>
+            {% if o[7] == 'Pending' %}
+                <a href="/admin/update-status/{{ o[0] }}/Delivered">✔ Delivered</a>
+            {% endif %}
+            <a href="/admin/delete-order/{{ o[0] }}">❌ Cancel</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

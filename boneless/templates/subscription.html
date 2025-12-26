@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscription | FitProtein Chicken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">🥩 FitProtein Chicken</div>
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/subscription">Subscription</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Select Your Plan</h2>
+    </div>
+
+   <div class="grid">
+
+{% if subs %}
+    {% for s in subs %}
+    <div class="card">
+        <h3>{{ s[1] }} – {{ s[3] }}</h3>
+        <p>{{ s[2] }}</p>
+        <p><strong>₹{{ s[4] }}</strong></p>
+
+        <a class="btn" href="/order1?plan={{ s[0] }}">Select Plan</a>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No subscription plans available.</p>
+{% endif %}
+
+</div>
+
+</div>
+
+<footer class="site-footer">
+    <p>© 2025 FitProtein Chicken. All Rights Reserved.</p>
+</footer>
+
+<script>
+function selectPlan(planId) {
+    localStorage.setItem("selectedPlan", planId);
+    window.location.href = "/order1";
+}
+</script>
+
+</body>
+</html>

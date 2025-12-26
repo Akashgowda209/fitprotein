@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Products</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-page">
+
+<h2 class="admin-title">🛠 Manage Products</h2>
+
+<!-- ADD PRODUCT CARD -->
+<div class="admin-table-wrapper" style="max-width:500px; margin-bottom:40px;">
+
+    <form method="POST">
+        <label>Product Name</label>
+        <input type="text" name="name" placeholder="Eg: Chicken Breast" required>
+
+        <label>Price (₹)</label>
+        <input type="text" name="price" placeholder="Eg: 320" required>
+
+        <button type="submit">Add Product</button>
+    </form>
+
+</div>
+<div class="admin-links">
+    <a href="/admin/dashboard">⬅ Back to Dashboard</a>
+</div>
+<!-- PRODUCT LIST TABLE -->
+<div class="admin-table-wrapper">
+
+    <table class="admin-table compact-table">
+       <tr>
+    <th>ID</th>
+    <th>Product Name</th>
+    <th>Price (₹)</th>
+    <th>Action</th>
+</tr>
+        {% for p in products %}
+<tr>
+    <td>{{ p[0] }}</td>   <!-- ID -->
+    <td>{{ p[1] }}</td>   <!-- Product Name -->
+    <td>₹{{ p[2] }}</td>  <!-- Price -->
+
+    <!-- ACTIONS ONLY -->
+    <td class="action-cell">
+        <a href="/admin/edit-product/{{ p[0] }}" class="icon-btn">✏️</a>
+        <a href="/admin/delete-product/{{ p[0] }}" class="icon-btn delete">❌</a>
+    </td>
+</tr>
+{% endfor %}
+    </table>
+
+</div>
+
+
+</body>
+</html>

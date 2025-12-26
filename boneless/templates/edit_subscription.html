@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Subscription</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-page">
+
+<h2 class="admin-title">✏️ Edit Subscription</h2>
+
+<div class="admin-table-wrapper">
+    <form method="POST">
+        <label>Plan Name</label>
+        <input type="text" name="name" value="{{ sub[1] }}" required>
+
+        <label>Duration</label>
+        <input type="text" name="duration" value="{{ sub[2] }}" required>
+
+        <label>Quantity</label>
+        <input type="text" name="quantity" value="{{ sub[3] }}" required>
+
+        <label>Price</label>
+        <input type="text" name="price" value="{{ sub[4] }}" required>
+
+        <button type="submit">Update</button>
+    </form>
+</div>
+<div class="admin-links">
+    <a href="/admin/subscriptions">⬅ Back to subscriptions</a>
+</body>
+</html>

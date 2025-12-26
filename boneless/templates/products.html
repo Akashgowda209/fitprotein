@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products | FitProtein Chicken</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">🥩 FitProtein Chicken</div>
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/subscription">Subscription</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Our Products</h2>
+    </div>
+
+    <div class="grid">
+       {% for p in products %}
+<div class="card">
+    <h3>{{ p[1] }}</h3>
+    <p>Price: ₹{{ p[2] }}</p>
+
+    <a href="/order?product={{ p[1] }}&price={{ p[2] }}"
+       class="btn">
+        Order Now
+    </a>
+</div>
+{% endfor %}
+</div>
+<footer class="site-footer">
+    <p>© 2025 FitProtein Chicken. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

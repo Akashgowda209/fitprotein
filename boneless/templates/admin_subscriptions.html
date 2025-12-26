@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Subscriptions</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-page">
+
+<h2 class="admin-title">📋 Manage Subscriptions</h2>
+
+<div class="admin-table-wrapper">
+
+    <!-- ADD SUBSCRIPTION -->
+    <form method="POST">
+        <label>Plan Name</label>
+        <input type="text" name="name" required>
+
+        <label>Duration</label>
+        <input type="text" name="duration" required>
+
+        <label>Quantity</label>
+        <input type="text" name="quantity" required>
+
+        <label>Price (₹)</label>
+        <input type="text" name="price" required>
+
+        <button type="submit">Add Subscription</button>
+    </form><br>
+    <div class="admin-links">
+    <a href="/admin/dashboard">⬅ Back to Dashboard</a>
+</div>
+
+    <br><br>
+
+    <!-- LIST SUBSCRIPTIONS -->
+    <table class="admin-table">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Duration</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for s in subs %}
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>₹{{ s[4] }}</td>
+            <td>
+                <a href="/admin/edit-subscription/{{ s[0] }}">✏️</a> |
+                <a href="/admin/delete-subscription/{{ s[0] }}">❌</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

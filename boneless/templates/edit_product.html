@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-page">
+
+<h2 class="admin-title">✏️ Edit Product</h2>
+
+<div class="admin-table-wrapper" style="max-width:450px;">
+
+    <form method="POST">
+        <label>Product Name</label>
+        <input type="text" name="name" value="{{ product[1] }}" required>
+
+        <label>Price (₹)</label>
+        <input type="text" name="price" value="{{ product[2] }}" required>
+
+        <button type="submit">Update Product</button>
+    </form>
+
+</div>
+
+<div class="admin-links">
+    <a href="/admin/products">⬅ Back to Products</a>
+</div>
+
+</body>
+</html>
